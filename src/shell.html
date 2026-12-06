@@ -1,0 +1,109 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<link rel="icon" href="data:,"><meta name="theme-color" content="#10191d">
+<title>风屿 · 失联哨站 | WINDWARD: BLACKOUT</title>
+<style>@@INTERFACE_CSS@@</style>
+</head>
+<body data-screen="title">
+<canvas id="view" aria-label="失联哨站第一人称游戏" tabindex="-1"></canvas>
+<main id="cover">
+  <header class="shell-head">
+    <div class="mast" aria-label="风屿 Windward"><i class="mast-mark" aria-hidden="true"></i><span lang="en">WINDWARD</span></div>
+    <button id="sound" class="audio" type="button" aria-label="关闭声音" aria-pressed="true">
+      <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M3 9h4l5-4v14l-5-4H3z"/><path class="waves" d="M15.5 8a6 6 0 0 1 0 8m2.8-10.8a10 10 0 0 1 0 13.6"/><path class="muted" d="m16 9 5 6m0-6-5 6"/></svg><span id="sound-label">声音开启</span>
+    </button>
+  </header>
+  <div class="launch">
+    <div class="launch-content">
+      <div class="game-name"><h1>失联哨站</h1><div class="subtitle" lang="en">BLACKOUT</div></div>
+      <p class="premise">北线站区失去联络。<br><span id="campaign-order">沿线守住北闸，抵达云顶撤离点。</span></p>
+      <div class="launch-nav" aria-label="主菜单">
+        <button id="start" class="command main-action" type="button"><span>进入隔离区</span><i class="action-tip" aria-hidden="true"></i></button>
+        <div class="launch-links"><button id="title-brief" type="button"><i class="chart-icon" aria-hidden="true"></i>行动简报</button><button id="title-settings" type="button"><i class="knobs-icon" aria-hidden="true"></i>操作设置</button></div>
+      </div>
+      <p id="coarse-note">使用键盘和鼠标游玩</p><p id="problem" class="problem" role="status" hidden></p>
+    </div>
+  </div>
+  <footer class="home-foot"><div class="route-label">行动路线</div><ol id="home-route" class="route-strip" aria-label="关卡顺序"></ol><p id="best" hidden></p></footer>
+</main>
+<div id="hud" hidden>
+  <div id="scope" hidden aria-hidden="true"><div class="glass"><i></i></div></div>
+  <section class="mission hud-shadow" aria-label="当前任务">
+    <div class="mission-ident"><i class="mission-glyph" aria-hidden="true"></i><strong id="area"></strong></div>
+    <div class="wave-line"><span id="progress"></span><span class="wave-ticks" id="wave-ticks" aria-hidden="true"></span></div>
+    <div class="mission-detail"><span id="task"></span><span class="enemy-count" id="enemy-count" hidden>剩余 <b id="remaining"></b> 只</span></div>
+    <div id="hint" hidden role="status"></div>
+  </section>
+  <div class="clock hud-shadow" aria-label="行动时间"><i class="clock-icon" aria-hidden="true"></i><time id="timer">00:00</time></div>
+  <div id="boss" hidden><strong>零号感染体</strong><div class="bar"><i id="boss-bar"></i></div></div>
+  <div id="marker" hidden><span></span><i></i></div>
+  <div id="cross" aria-hidden="true"><i></i></div><div id="hit-confirm" aria-hidden="true" hidden></div>
+  <div class="vitals hud-shadow">
+    <div id="feed" hidden></div>
+    <div class="health-line"><span class="health-label"><i class="med-icon" aria-hidden="true"></i>生命</span><strong id="hp">100</strong><small id="hp-limit">/ 100</small><em id="critical" hidden>危急</em></div>
+    <div class="bar health-track"><i id="shield-bar"></i></div>
+    <div class="xp-line"><b id="rank">LV 01</b><small id="xp-count">0 / 60 XP</small></div><div class="bar xp-track"><i id="xp-bar"></i></div>
+    <small id="damage-stat">伤害 ×1.00</small>
+  </div>
+  <section class="equipment hud-shadow" aria-label="当前武器与弹药">
+    <div id="slots" class="slots" aria-label="武器快捷键" hidden></div>
+    <div class="gun-line"><span id="slot-index" aria-label="当前武器栏位"></span><strong id="weapon-name"></strong></div>
+    <div class="ammunition"><div class="gun-profile"><img id="weapon-profile" alt="" width="78" height="26"><span id="weapon-kind"></span></div><span class="round-pair"><strong id="rounds"></strong><small>/ <b id="reserve"></b></small></span></div>
+    <div class="ammo-track" aria-hidden="true"><i id="mag-fill"></i></div>
+    <span id="weapon-state"></span>
+    <div id="action-meter" role="progressbar" aria-valuemin="0" aria-valuemax="100" hidden><span id="action-name"></span><div><i id="action-fill"></i></div></div>
+  </section>
+</div>
+<div id="damage" aria-hidden="true"></div>
+<section id="modal" role="dialog" aria-modal="true" aria-labelledby="modal-title" hidden>
+  <div class="command-shell">
+    <div class="command-mast"><div class="mast" aria-label="风屿 Windward"><i class="mast-mark" aria-hidden="true"></i><span lang="en">WINDWARD</span></div><span class="place-tag" id="menu-location"></span></div>
+    <div class="command-layout">
+      <div class="command-rail">
+        <div class="menu-heading"><h2 id="modal-title"></h2><p id="modal-copy"></p></div>
+        <nav class="command-nav" aria-label="行动菜单">
+          <button type="button" class="command main-action" id="primary"><span></span><i class="action-tip" aria-hidden="true"></i></button>
+          <div id="panel-nav"><button type="button" id="open-brief" class="nav-choice" aria-controls="route-panel"><i class="chart-icon" aria-hidden="true"></i>行动简报</button><button type="button" id="open-settings" class="nav-choice" aria-controls="settings-panel"><i class="knobs-icon" aria-hidden="true"></i>操作设置</button></div>
+          <div class="secondary-nav"><button type="button" id="restart">从头挑战</button><button type="button" id="home">返回标题</button></div>
+        </nav>
+      </div>
+      <div class="menu-detail">
+        <section id="route-panel" aria-labelledby="route-title">
+          <div class="panel-title"><h3 id="route-title">行动路线</h3><span id="route-phase"></span></div>
+          <div class="map-surface"><canvas id="route-map" role="img" aria-label="北线行动路线图"></canvas></div>
+          <div class="map-key" aria-hidden="true"><span class="path-key">接驳路线</span><span class="position-key" id="position-key">当前位置</span></div>
+          <ol id="route-list" class="station-list" aria-label="行动地点与波次"></ol>
+          <dl id="run-stats" class="run-stats" hidden><div><dt>击败</dt><dd><span id="stat-kills"></span><small id="stat-goal" hidden></small></dd></div><div><dt>用时</dt><dd id="stat-time"></dd></div><div><dt>等级</dt><dd id="stat-level"></dd></div></dl>
+        </section>
+        <section id="settings-panel" aria-labelledby="settings-title" hidden>
+          <div class="panel-title"><h3 id="settings-title">操作设置</h3></div>
+          <fieldset id="control-settings"><legend>武器操作</legend>
+            <label class="control-range" for="look-gain"><span>转向灵敏度</span><input id="look-gain" type="range" min="40" max="200" step="5"><output for="look-gain" id="look-gain-value"></output></label>
+            <label class="control-range" for="aim-gain"><span>瞄准灵敏度</span><input id="aim-gain" type="range" min="40" max="160" step="5"><output for="aim-gain" id="aim-gain-value"></output></label>
+            <label class="switch-row" for="hold-fire">按住开火可持续点射<input id="hold-fire" type="checkbox"></label>
+            <label class="switch-row" for="menu-audio">游戏声音<input id="menu-audio" type="checkbox"></label>
+          </fieldset>
+          <details id="mix-guide" class="settings-guide"><summary>声音混音</summary>
+            <label class="control-range" for="weapon-volume"><span>武器音量</span><input id="weapon-volume" type="range" min="0" max="100" step="5"><output for="weapon-volume" id="weapon-value"></output></label>
+            <label class="control-range" for="creature-volume"><span>丧尸与飞行怪音量</span><input id="creature-volume" type="range" min="0" max="100" step="5"><output for="creature-volume" id="creature-value"></output></label>
+          </details>
+          <details id="key-guide" class="settings-guide"><summary>按键说明</summary><dl class="key-grid">
+            <div><dt>移动</dt><dd><kbd>WASD</kbd></dd></div><div><dt>冲刺</dt><dd><kbd>Shift</kbd></dd></div>
+            <div><dt>跳跃</dt><dd><kbd>空格</kbd></dd></div><div><dt>开火</dt><dd><kbd>左键</kbd> / <kbd>F</kbd></dd></div>
+            <div><dt>开镜 / 关镜</dt><dd><kbd>右键</kbd> / <kbd>V</kbd></dd></div><div><dt>装填</dt><dd><kbd>R</kbd></dd></div>
+            <div><dt>换枪</dt><dd><kbd>1–9</kbd> / <kbd>滚轮</kbd></dd></div><div><dt>上一把枪</dt><dd><kbd>Q</kbd></dd></div>
+            <div><dt>暂停 / 继续</dt><dd><kbd>P</kbd> / <kbd>Esc</kbd></dd></div><div><dt>键盘转向</dt><dd><kbd>方向键</kbd></dd></div>
+          </dl></details>
+        </section>
+      </div>
+    </div>
+  </div>
+</section>
+<script>@@LIB@@</script><script>const ART = @@ART@@;const weaponProfiles=@@PROFILES@@;const recordedAudio=@@SOUNDS@@;</script>
+<script>
+'use strict';
+@@SOURCE@@
+</script>
+</body></html>
