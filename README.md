@@ -4,11 +4,11 @@
 
 [![三张地图的实机片段，点击观看有声完整版](media/gameplay-preview.gif)](media/gameplay.mp4)
 
-**[观看 24 秒有声实机视频](media/gameplay.mp4)** · **[下载可直接打开的游戏](https://github.com/cizixi673907274-wq/windward-blackout/raw/refs/heads/main/index.html)**
+**[观看 24 秒有声实机视频](media/gameplay.mp4)** · **[下载游戏（ZIP）](https://github.com/cizixi673907274-wq/windward-blackout/archive/refs/heads/main.zip)**
 
 ## 开始游戏
 
-在桌面浏览器中打开下载的 `index.html`，点击“进入隔离区”，再用鼠标控制视角。游戏使用 WebGL 2 和键盘鼠标。图像、声音与引擎已内嵌，游玩时可以断网。
+下载并解压 ZIP，在桌面浏览器中打开 `windward-blackout-main` 文件夹里的 `index.html`。点击“进入隔离区”，再用鼠标控制视角。游戏使用 WebGL 2 和键盘鼠标。图像、声音与引擎已内嵌，单独留存这一份 HTML 就可以离线游玩。
 
 | 操作 | 按键 |
 | --- | --- |
